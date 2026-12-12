@@ -1,0 +1,67 @@
+SUBPRODUCTO A — LIGA A GOOGLE COLAB E HISTORIAL DE PROMPTS
+Proyecto integrador · Minería de Datos · Maestría en Comunicación Digital e Hipermedia
+Universidad Anáhuac Puebla · Equipo 3
+  Juan Carlos May Evangelista (00611687)
+  Beatriz Eugenia Pliego Meléndez (00260298)
+  María Inés Rendón De Jesús (00331952)
+
+Proyecto: Uso de redes sociales, sueño y entorno social como predictores de tristeza persistente en adolescentes
+Base de datos: CDC Youth Risk Behavior Survey (YRBS) 2025, 10,710 registros (7,294 casos completos tras la limpieza)
+
+------------------------------------------------------------------------------------------
+1. LIGA PÚBLICA A LA LIBRETA
+------------------------------------------------------------------------------------------
+Google Colab (acceso: cualquier persona con el enlace puede ver):
+[PEGAR AQUÍ LA LIGA DE COLAB]
+
+Archivo de la libreta: Subproducto_A_Data_Wrangling_YRBS_Equipo3.ipynb (incluido en este paquete)
+Para ejecutarla en Colab, subir también data/raw/yrbs_2025.csv y ajustar la ruta del bloque 1.
+
+Contenido de la libreta:
+  Bloque 1  Ingesta y ficha técnica
+  Bloque 2  Auditoría de calidad: nulos, nulos encubiertos, duplicados, balance de clases
+  Bloque 3  Control de fuga de datos (data leakage)
+  Bloque 4  Selección de variables (nulos y redundancia)
+  Bloque 5  Recodificación y base limpia
+  Bloque 6  Análisis exploratorio
+  Bloque 7  Pipeline de preprocesamiento: imputación, escalado, One-Hot, balanceo
+  Bloque 8  Pruebas de hipótesis (regresión logística)
+  Bloque 9  Exportación para Orange y modelado
+  Bloque 10 Historial de prompts de IA generativa
+
+------------------------------------------------------------------------------------------
+2. HISTORIAL DE PROMPTS (IA GENERATIVA)
+------------------------------------------------------------------------------------------
+Herramienta: Claude (Anthropic, 2026), modelo Claude Opus 5.5, mediante Claude Code en Visual Studio Code.
+El asistente generó el código; el equipo dio las indicaciones, revisó y ejecutó cada salida.
+
+ #  Prompt del equipo (resumen literal)                                  Resultado
+--  -------------------------------------------------------------------  ------------------------------------------------
+ 1  "Usa social_media_sleep_stress_productivity_11000 para el            Primer notebook. La base resultó ser ruido:
+    notebook"                                                            los modelos rinden al azar (AUC 0.50).
+ 2  "Haz una regresión logística multinomial y pruebas de hipótesis…     MNLogit con pruebas de Wald y de razón de
+    usa p-value < 0.05"                                                  verosimilitud.
+ 3  "Probemos RF, XGBoost y KNN con mental_health_social_media_dataset…  Base determinística (|r| > 0.998; un árbol de
+    quita las variables relacionadas con el estado mental"              7 hojas la reproduce): descartada.
+ 4  "Descarga esa base [smmh]… Hay un estándar de > 1000 filas,          481 filas: no cumple; se buscó una base pública
+    ¿lo cumple?"                                                         real.
+ 5  "Sí, descárgala y conviértela a CSV" (YRBS 2025)                     Exportación Access → CSV, verificada contra el
+                                                                         archivo ASCII .dat.
+ 6  "Target Q26… quita Q83… quédate con los registros que sí tengan      preparar_yrbs.py y base limpia de 7,294 filas.
+    esa variable… agrupa"
+ 7  "Hagamos una log-reg y pruebas de hipótesis sobre los parámetros     9 de 10 variables significativas; la edad no
+    para identificar variables predictoras"                              (p = 0.95).
+ 8  "Quita edad y entrena XGBoost, RF y KNN" / "Ya no uses SMOTE" /      Comparación con CV anidada: todos empatan en
+    "Ajusta hiperparámetros"                                             ROC-AUC ≈ 0.74.
+ 9  "¿Alguna otra arquitectura? [red neuronal]" / "¿Un PCA antes         MLP y PCA no mejoran; se conserva la regresión
+    ayudaría?"                                                           logística por interpretabilidad.
+10  "El umbral decídelo tú. Y el modelo final hazlo y guarda el .pkl"    Umbral de Youden 0.37 (propuesto por el
+                                                                         asistente, aceptado por el equipo) y
+                                                                         modelo_tristeza_logreg.pkl.
+
+Decisiones del equipo: cambio de base de datos (las opciones A y B de la Fase 2 no funcionaron), variable
+objetivo Q26, exclusión de variables por fuga, rechazo de SMOTE y elección de la regresión logística como
+modelo final.
+
+Referencia:
+Anthropic. (2026). Claude (Versión Claude Opus 5.5) [Modelo de lenguaje grande]. https://claude.ai

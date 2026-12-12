@@ -1,0 +1,5 @@
+Modelo,AUC,CA,F1,Precision,Recall
+Logistic Regression,0.742,0.691,0.672,0.669,0.678
+Tree,0.715,0.678,0.658,0.656,0.664
+Random Forest,0.743,0.685,0.669,0.668,0.679
+Naive Bayes,0.742,0.687,0.669,0.667,0.676

@@ -1,0 +1,18 @@
+condiciones,p_si,n
+ciberbullying Sí Y dias_desayuno ≤ 2 Y horas_sueno > 4 Y sexo Mujer Y dias_actividad_fisica ≤ 5,0.7990196078431373,204
+ciberbullying No Y sexo Mujer Y cercania_escuela ≤ 3 Y bullying_escuela Sí Y uso_redes ≤ 7,0.6504065040650406,123
+ciberbullying Sí Y dias_desayuno > 2 Y horas_sueno ≤ 7 Y cercania_escuela > 3 Y horas_sueno ≤ 6,0.6183206106870229,131
+ciberbullying No Y sexo Mujer Y cercania_escuela ≤ 3 Y bullying_escuela No Y horas_sueno ≤ 6,0.5528169014084507,568
+ciberbullying No Y sexo Mujer Y cercania_escuela > 3 Y raza_etnia 4 Y uso_redes > 7,0.5251798561151079,139
+ciberbullying No Y sexo Hombre Y cercania_escuela ≤ 3 Y dias_desayuno ≤ 6 Y bullying_escuela Sí,0.504950495049505,101
+ciberbullying No Y sexo Hombre Y cercania_escuela > 3 Y bullying_escuela Sí Y dias_desayuno ≤ 3,0.4392523364485981,107
+ciberbullying No Y sexo Mujer Y cercania_escuela > 3 Y raza_etnia 8 Y dias_desayuno ≤ 3,0.4351851851851852,108
+ciberbullying No Y sexo Mujer Y cercania_escuela > 3 Y raza_etnia 3 Y dias_actividad_fisica > 1,0.43258426966292135,178
+ciberbullying No Y sexo Mujer Y cercania_escuela > 3 Y raza_etnia 4 Y uso_redes ≤ 7,0.3852140077821012,257
+ciberbullying No Y sexo Mujer Y cercania_escuela ≤ 3 Y bullying_escuela No Y horas_sueno > 6,0.3807615230460922,499
+ciberbullying No Y sexo Hombre Y cercania_escuela ≤ 3 Y dias_desayuno ≤ 6 Y bullying_escuela No,0.3080168776371308,711
+ciberbullying No Y sexo Hombre Y cercania_escuela ≤ 3 Y dias_desayuno > 6 Y cercania_escuela ≤ 2,0.26851851851851855,108
+ciberbullying No Y sexo Mujer Y cercania_escuela > 3 Y raza_etnia 7 Y bullying_escuela No,0.24600638977635783,626
+ciberbullying No Y sexo Hombre Y cercania_escuela > 3 Y bullying_escuela No Y dias_desayuno ≤ 5,0.1872410936205468,1207
+ciberbullying No Y sexo Hombre Y cercania_escuela ≤ 3 Y dias_desayuno > 6 Y cercania_escuela > 2,0.11875,160
+ciberbullying No Y sexo Hombre Y cercania_escuela > 3 Y bullying_escuela No Y dias_desayuno > 5,0.09908735332464146,767
